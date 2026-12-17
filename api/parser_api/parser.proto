@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package parser.service.v1;
+
+option go_package = "github.com/xfhnbr/expenses/internal/pb/parser_api";
+
+service ParserService {
+	rpc Classify (ClassifyRequest) returns (ClassifyResponse);
+}
+
+message ClassifyRequest {
+	int64 user_id = 1;
+	string text = 2;
+}
+
+message ClassifyResponse {
+	string status = 1;
+	string name = 2;
+	double amount = 3;
+	int64 category_id = 4;
+	string category_name = 5;
+}

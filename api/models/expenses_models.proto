@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package expenses.models.v1;
+
+option go_package = "github.com/xfhnbr/expenses/internal/pb/models";
+
+message Spending {
+	string spend_id = 1;
+	int64 user_id = 2;
+	string name = 3;
+	double amount = 4;
+	int64 category_id = 5;
+	string category_name = 6;
+	int64 created_at = 7;
+}
+
+message Category {
+	int64 id = 1;
+	string display_name = 2;
+	bool is_default = 3;
+}
+
+message Settings {
+	double monthly_limit = 1;
+	double monthly_spendings_sum = 2;
+}

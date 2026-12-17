@@ -1,0 +1,86 @@
+syntax = "proto3";
+
+package core.service.v1;
+
+import "models/expenses_models.proto";
+
+option go_package = "github.com/xfhnbr/expenses/internal/pb/core_api";
+
+service CoreService {
+	rpc RegisterUser (RegisterUserRequest) returns (RegisterUserResponse);
+	rpc GetCategories (GetCategoriesRequest) returns (GetCategoriesResponse);
+	rpc CreateCategory (CreateCategoryRequest) returns (CreateCategoryResponse);
+	rpc DeleteCategory (DeleteCategoryRequest) returns (DeleteCategoryResponse);
+	rpc GetSpendings (GetSpendingsRequest) returns (GetSpendingsResponse);
+	rpc DeleteSpending (DeleteSpendingRequest) returns (DeleteSpendingResponse);
+	rpc SetMonthlyLimit (SetMonthlyLimitRequest) returns (SetMonthlyLimitResponse);
+	rpc GetSettings (GetSettingsRequest) returns (GetSettingsResponse);
+}
+
+message RegisterUserRequest {
+	int64 user_id = 1;
+}
+
+message RegisterUserResponse {
+	bool created = 1;
+}
+
+message GetCategoriesRequest {
+	int64 user_id = 1;
+}
+
+message GetCategoriesResponse {
+	repeated expenses.models.v1.Category categories = 1;
+}
+
+message CreateCategoryRequest {
+	int64 user_id = 1;
+	string display_name = 2;
+}
+
+message CreateCategoryResponse {
+	expenses.models.v1.Category category = 1;
+}
+
+message DeleteCategoryRequest {
+	int64 user_id = 1;
+	int64 category_id = 2;
+}
+
+message DeleteCategoryResponse {
+	bool deleted = 1;
+}
+
+message GetSpendingsRequest {
+	int64 user_id = 1;
+}
+
+message GetSpendingsResponse {
+	repeated expenses.models.v1.Spending spendings = 1;
+}
+
+message DeleteSpendingRequest {
+	int64 user_id = 1;
+	string spend_id = 2;
+}
+
+message DeleteSpendingResponse {
+	bool deleted = 1;
+}
+
+message SetMonthlyLimitRequest {
+	int64 user_id = 1;
+	double monthly_limit = 2;
+}
+
+message SetMonthlyLimitResponse {
+	bool updated = 1;
+}
+
+message GetSettingsRequest {
+	int64 user_id = 1;
+}
+
+message GetSettingsResponse {
+	expenses.models.v1.Settings settings = 1;
+}

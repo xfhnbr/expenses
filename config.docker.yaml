@@ -1,0 +1,27 @@
+database:
+  shards:
+    - conn_string: "postgres://admin:admin@postgres:5432/expenses?sslmode=disable"
+      buckets: [0, 1, 2, 3]
+
+kafka:
+  host: kafka
+  port: 9094
+  spendings_topic_name: spendings.created
+  consumer_group: CoreService_group
+
+redis:
+  host: redis
+  port: 6379
+
+gigachat:
+  client_secret: "MDFhMjgxZGItMDY2NC03MjhlLTk3ZmUtYzhiZDFmYzczY2JjOmY4MWI0ZGU3LTI1MmEtNDYyMy05ZDdhLWU2ZTY0YWNiYTE1OA=="
+  auth_url: "https://ngw.devices.sberbank.ru:9443/api/v2/oauth"
+  api_url: "https://api.giga.chat/v1/chat/completions"
+  cache_ttl_hours: 1
+
+limits:
+  max_query_len: 100
+  min_name_len: 1
+  max_name_len: 50
+  min_sum: 0
+  max_sum: 9223372036854775807

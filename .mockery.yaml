@@ -1,0 +1,31 @@
+packages:
+    github.com/xfhnbr/expenses/internal/services/coreService:
+        config:
+            dir: "{{.InterfaceDir}}/mocks"
+            filename: "mocks.go"
+            pkgname: "mocks"
+            structname: "{{.InterfaceName}}"
+        interfaces:
+            CoreStorage:
+
+    github.com/xfhnbr/expenses/internal/services/parserService:
+        config:
+            dir: "{{.InterfaceDir}}/mocks"
+            filename: "mocks.go"
+            pkgname: "mocks"
+            structname: "{{.InterfaceName}}"
+        interfaces:
+            Cache:
+            CategoryProvider:
+            LLMClient:
+
+    github.com/xfhnbr/expenses/internal/services/botService:
+        config:
+            dir: "{{.InterfaceDir}}/mocks"
+            filename: "mocks.go"
+            pkgname: "mocks"
+            structname: "{{.InterfaceName}}"
+        interfaces:
+            ParserClient:
+            CoreClient:
+            SpendingProducer:
