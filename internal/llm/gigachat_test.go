@@ -80,7 +80,7 @@ func TestClassifyEmptyCategories(t *testing.T) {
 }
 
 func TestClassifyInvalidLLMJSON(t *testing.T) {
-	srv := newTestServer(t, chatOK("not a json"))
+	srv := newTestServer(t, chatOK("не json"))
 	client := newClientWithServer(srv)
 
 	_, _, _, err := client.Classify(context.Background(), "text", testCategories)
@@ -93,10 +93,10 @@ func TestClassifyIncompleteData(t *testing.T) {
 		name    string
 		content string
 	}{
-		{"empty name", `{"name":"","amount":100,"category_id":1}`},
-		{"zero amount", `{"name":"яблоки","amount":0,"category_id":1}`},
-		{"negative amount", `{"name":"яблоки","amount":-5,"category_id":1}`},
-		{"zero category", `{"name":"яблоки","amount":100,"category_id":0}`},
+		{"пустое имя", `{"name":"","amount":100,"category_id":1}`},
+		{"нулевая сумма", `{"name":"яблоки","amount":0,"category_id":1}`},
+		{"отрицательная сумма", `{"name":"яблоки","amount":-5,"category_id":1}`},
+		{"нулевая категория", `{"name":"яблоки","amount":100,"category_id":0}`},
 	}
 
 	for _, tc := range cases {

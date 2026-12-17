@@ -14,10 +14,10 @@ func (s *CoreServiceAPI) GetCategories(ctx context.Context, req *core_api.GetCat
 	if err != nil {
 		return &core_api.GetCategoriesResponse{}, err
 	}
-	return &core_api.GetCategoriesResponse{Categories: mapCategoriesByResponce(responce)}, nil
+	return &core_api.GetCategoriesResponse{Categories: mapCategoriesByResponse(responce)}, nil
 }
 
-func mapCategoriesByResponce(categories []*models.Category) []*proto_models.Category {
+func mapCategoriesByResponse(categories []*models.Category) []*proto_models.Category {
 	return lo.Map(categories, func(c *models.Category, _ int) *proto_models.Category {
 		return &proto_models.Category{
 			Id:          c.ID,

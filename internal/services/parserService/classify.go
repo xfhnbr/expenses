@@ -29,6 +29,14 @@ func (s *ParserService) Classify(ctx context.Context, userID int64, text string)
 		return notClassified(), nil
 	}
 
+	log.Printf("classify: user=%d categories=%v", userID, func() []string {
+		names := make([]string, 0, len(categories))
+		for _, c := range categories {
+			names = append(names, fmt.Sprintf("%d:%s", c.ID, c.DisplayName))
+		}
+		return names
+	}())
+
 	name, amount, categoryID, err := s.llmClient.Classify(ctx, text, categories)
 	if err != nil {
 		log.Printf("ошибка классификации llm: %v", err)

@@ -103,7 +103,7 @@ func (g *GigaChat) getToken(ctx context.Context) (string, error) {
 
 func (g *GigaChat) doChat(ctx context.Context, token, systemPrompt, userText string) (string, error) {
 	body := map[string]any{
-		"model": "GigaChat-2",
+		"model": "GigaChat-2-Max",
 		"messages": []map[string]string{
 			{"role": "system", "content": systemPrompt},
 			{"role": "user", "content": userText},

@@ -11,7 +11,7 @@ import (
 	proto_models "github.com/xfhnbr/expenses/internal/pb/models"
 )
 
-const callTimeout = 3 * time.Second
+const callTimeout = 10 * time.Second
 
 func (c *CoreClient) GetCategories(ctx context.Context, userID int64) ([]*models.Category, error) {
 	ctx, cancel := context.WithTimeout(ctx, callTimeout)

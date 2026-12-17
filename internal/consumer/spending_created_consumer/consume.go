@@ -12,11 +12,12 @@ import (
 
 func (c *SpendingCreatedConsumer) Consume(ctx context.Context) {
 	r := kafka.NewReader(kafka.ReaderConfig{
-		Brokers:           c.kafkaBroker,
-		GroupID:           "CoreService_group",
-		Topic:             c.topicName,
-		HeartbeatInterval: 3 * time.Second,
-		SessionTimeout:    30 * time.Second,
+		Brokers:               c.kafkaBroker,
+		GroupID:               "CoreService_group",
+		Topic:                 c.topicName,
+		HeartbeatInterval:     3 * time.Second,
+		SessionTimeout:        30 * time.Second,
+		WatchPartitionChanges: true,
 	})
 	defer r.Close()
 

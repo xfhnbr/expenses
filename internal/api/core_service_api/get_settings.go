@@ -13,10 +13,10 @@ func (s *CoreServiceAPI) GetSettings(ctx context.Context, req *core_api.GetSetti
 	if err != nil {
 		return &core_api.GetSettingsResponse{}, err
 	}
-	return &core_api.GetSettingsResponse{Settings: mapSettingsByResponce(settings)}, nil
+	return &core_api.GetSettingsResponse{Settings: mapSettingsByResponse(settings)}, nil
 }
 
-func mapSettingsByResponce(settings *models.Settings) *proto_models.Settings {
+func mapSettingsByResponse(settings *models.Settings) *proto_models.Settings {
 	if settings == nil {
 		return nil
 	}

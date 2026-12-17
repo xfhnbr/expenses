@@ -14,10 +14,10 @@ func (s *CoreServiceAPI) GetSpendings(ctx context.Context, req *core_api.GetSpen
 	if err != nil {
 		return &core_api.GetSpendingsResponse{}, err
 	}
-	return &core_api.GetSpendingsResponse{Spendings: mapSpendingsByResponce(responce)}, nil
+	return &core_api.GetSpendingsResponse{Spendings: mapSpendingsByResponse(responce)}, nil
 }
 
-func mapSpendingsByResponce(spendings []*models.Spending) []*proto_models.Spending {
+func mapSpendingsByResponse(spendings []*models.Spending) []*proto_models.Spending {
 	return lo.Map(spendings, func(sp *models.Spending, _ int) *proto_models.Spending {
 		return &proto_models.Spending{
 			SpendId:      sp.SpendID,

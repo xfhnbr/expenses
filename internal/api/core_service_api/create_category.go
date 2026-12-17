@@ -13,10 +13,10 @@ func (s *CoreServiceAPI) CreateCategory(ctx context.Context, req *core_api.Creat
 	if err != nil {
 		return &core_api.CreateCategoryResponse{}, err
 	}
-	return &core_api.CreateCategoryResponse{Category: mapCategoryByResponce(category)}, nil
+	return &core_api.CreateCategoryResponse{Category: mapCategoryByResponse(category)}, nil
 }
 
-func mapCategoryByResponce(category *models.Category) *proto_models.Category {
+func mapCategoryByResponse(category *models.Category) *proto_models.Category {
 	if category == nil {
 		return nil
 	}
